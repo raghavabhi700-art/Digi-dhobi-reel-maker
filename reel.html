@@ -1,0 +1,420 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2379f2c0'/%3E%3Ctext x='32' y='46' text-anchor='middle' font-size='42' font-family='sans-serif' font-weight='700' fill='%23091a2b'%3ED%3C/text%3E%3C/svg%3E">
+  <title>DigiDhobi — Laundry Day, Made Lighter</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --ink: #f7fbff;
+      --muted: #b8c5d5;
+      --mint: #79f2c0;
+      --coral: #ff9a79;
+      --navy: #091a2b;
+      --deep: #10152d;
+    }
+
+    * { box-sizing: border-box; }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      margin: 0;
+      overflow: hidden;
+      background: var(--navy);
+    }
+
+    body {
+      display: grid;
+      place-items: center;
+    }
+
+    .reel {
+      position: relative;
+      width: min(100vw, 56.25vh);
+      height: min(100vh, 177.7778vw);
+      overflow: hidden;
+      isolation: isolate;
+      background:
+        radial-gradient(ellipse at 82% 18%, #254e63 0, transparent 34%),
+        radial-gradient(ellipse at 12% 78%, #393050 0, transparent 38%),
+        linear-gradient(155deg, #10243a 0%, #11162d 58%, #10182a 100%);
+    }
+
+    .reel::before {
+      position: absolute;
+      z-index: 5;
+      inset: 0;
+      pointer-events: none;
+      content: "";
+      opacity: .14;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.16'/%3E%3C/svg%3E");
+      mix-blend-mode: soft-light;
+    }
+
+    .topline {
+      position: absolute;
+      z-index: 4;
+      top: 5.2%;
+      left: 7%;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      color: var(--ink);
+      font-size: clamp(16px, 4vw, 25px);
+      font-weight: 750;
+      letter-spacing: -.04em;
+    }
+
+    .brand-mark {
+      display: block;
+      width: 68px;
+      height: 42px;
+      flex: 0 0 auto;
+    }
+
+    .brand-mark img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .topline small {
+      display: block;
+      margin-top: 2px;
+      color: #a7bacb;
+      font-size: 9px;
+      font-weight: 600;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+    }
+
+    .scene {
+      position: absolute;
+      z-index: 2;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 20% 8% 15%;
+      opacity: 0;
+      animation: scene 15s linear infinite;
+    }
+
+    .scene.one {     animation-delay: 0s; }
+    .scene.two {     animation-delay: 3s; }
+    .scene.three {     animation-delay: 6s; }
+    .scene.four {     animation-delay: 9s; }
+    .scene.five {     animation-delay: 12s; }
+
+    .visual {
+      position: relative;
+      display: grid;
+      height: 35%;
+      min-height: 260px;
+      place-items: center;
+      margin-bottom: 8%;
+    }
+
+    .orb {
+      position: absolute;
+      width: 76%;
+      aspect-ratio: 1;
+      border: 1px solid #ffffff15;
+      border-radius: 50%;
+      background: radial-gradient(circle at 38% 30%, #ffffff12, #ffffff02 64%, transparent 65%);
+      box-shadow: 0 0 100px #70e7c31a;
+    }
+
+    .orbit {
+      position: absolute;
+      width: 88%;
+      aspect-ratio: 1;
+      border: 1px solid #9de7da27;
+      border-radius: 50%;
+      transform: rotate(-28deg) scaleY(.42);
+    }
+
+    .laundry {
+      position: relative;
+      width: min(66%, 270px);
+      filter: drop-shadow(0 26px 36px #050b1888);
+      animation: float 3s ease-in-out infinite;
+    }
+
+    .spark {
+      position: absolute;
+      width: 11px;
+      height: 11px;
+      border-radius: 4px;
+      background: var(--mint);
+      box-shadow: 0 0 18px #79f2c0a6;
+      animation: twinkle 1.8s ease-in-out infinite alternate;
+    }
+
+    .spark.a { top: 16%; left: 22%; }
+    .spark.b { top: 32%; right: 12%; width: 7px; height: 7px; animation-delay: .6s; }
+    .spark.c { right: 23%; bottom: 13%; width: 9px; height: 9px; animation-delay: 1s; }
+
+    .tag {
+      align-self: flex-start;
+      margin-bottom: 18px;
+      padding: 9px 13px;
+      border: 1px solid #79f2c04a;
+      border-radius: 99px;
+      background: #79f2c012;
+      color: var(--mint);
+      font-size: clamp(10px, 2.8vw, 14px);
+      font-weight: 750;
+      letter-spacing: .15em;
+      text-transform: uppercase;
+    }
+
+    h1, h2 {
+      max-width: 100%;
+      margin: 0;
+      color: var(--ink);
+      font-size: clamp(39px, 10.4vw, 65px);
+      font-weight: 780;
+      letter-spacing: -.065em;
+      line-height: .99;
+    }
+
+    h1 em, h2 em {
+      color: var(--mint);
+      font-style: normal;
+    }
+
+    .copy {
+      max-width: 90%;
+      margin: 19px 0 0;
+      color: var(--muted);
+      font-size: clamp(16px, 4.1vw, 23px);
+      font-weight: 450;
+      line-height: 1.42;
+    }
+
+    .footer {
+      position: absolute;
+      z-index: 4;
+      right: 7%;
+      bottom: 4.5%;
+      left: 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      color: #a7bacb;
+      font-size: 10px;
+      font-weight: 650;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+    }
+
+    .progress {
+      position: absolute;
+      z-index: 6;
+      right: 0;
+      bottom: 0;
+      left: 0;
+      height: 4px;
+      background: #ffffff17;
+    }
+
+    .progress::after {
+      display: block;
+      width: 100%;
+      height: 100%;
+      content: "";
+      background: linear-gradient(90deg, var(--mint), #83d9ff);
+      transform: scaleX(0);
+      transform-origin: left;
+      animation: progress 15s linear infinite;
+    }
+
+    .step {
+      position: absolute;
+      z-index: 3;
+      top: 11%;
+      right: 8%;
+      color: #ffffff88;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: .18em;
+    }
+
+    .scene.five {
+      justify-content: center;
+      background: radial-gradient(ellipse at 48% 42%, #285c6070, transparent 49%);
+      text-align: center;
+    }
+
+    .scene.five .visual { height: 33%; margin-bottom: 3%; }
+    .scene.five .tag { align-self: center; }
+    .scene.five h2 { font-size: clamp(37px, 9.5vw, 60px); }
+    .scene.five .copy { max-width: 100%; margin-right: auto; margin-left: auto; }
+
+    .scene, .progress::after { animation-play-state: paused; }
+    .reel.playing .scene, .reel.playing .progress::after { animation-play-state: running; }
+
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin: 28px auto 0;
+      padding: 15px 20px;
+      border-radius: 99px;
+      background: var(--mint);
+      box-shadow: 0 10px 38px #79f2c034;
+      color: #0b2a34;
+      font-size: 14px;
+      font-weight: 800;
+      letter-spacing: -.01em;
+    }
+
+    .cta span { font-size: 19px; line-height: 12px; }
+
+    @keyframes scene {
+      0% { opacity: 0; transform: translateY(28px); }
+      3% { opacity: 1; transform: translateY(0); }
+      17% { opacity: 1; transform: translateY(0); }
+      20% { opacity: 0; transform: translateY(-20px); }
+      100% { opacity: 0; transform: translateY(-20px); }
+    }
+
+    @keyframes progress { to { transform: scaleX(1); } }
+    @keyframes float { 50% { transform: translateY(-10px) rotate(-2deg); } }
+    @keyframes twinkle { to { opacity: .3; transform: scale(.7) rotate(45deg); } }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: .01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <main class="reel" aria-label="DigiDhobi laundry service promotional reel">
+    <header class="topline">
+      <span class="brand-mark"><img src="assets/logo.svg" alt=""></span>
+      <span>DigiDhobi<small>Care, at your doorstep</small></span>
+    </header>
+    <span class="step">01 — 05</span>
+
+    <section class="scene one">
+      <div class="visual" aria-hidden="true">
+        <div class="orb"></div><div class="orbit"></div>
+        <span class="spark a"></span><span class="spark b"></span><span class="spark c"></span>
+        <svg class="laundry" viewBox="0 0 280 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M56 116h168l-17 153a16 16 0 0 1-16 14H89a16 16 0 0 1-16-14L56 116Z" fill="#243C50" stroke="#8AB6C0" stroke-width="4"/>
+          <path d="m69 143 142 6-12 114H83L69 143Z" fill="#182D40"/>
+          <path d="M83 112c-16-22 8-47 29-34 7-35 48-38 61-9 23-10 43 12 33 33l-19 27H98l-15-17Z" fill="#79F2C0"/>
+          <path d="M117 84c-3-19 16-28 29-17 4-18 25-18 31-2 17-5 25 12 16 24l-9 15h-55l-12-20Z" fill="#FF9A79"/>
+          <path d="M49 117h182" stroke="#C1E5DD" stroke-width="10" stroke-linecap="round"/>
+          <path d="M111 177c15 12 26 12 41 0m-41 34c15 12 26 12 41 0" stroke="#52758A" stroke-width="6" stroke-linecap="round"/>
+          <circle cx="191" cy="205" r="13" fill="#79F2C0"/>
+          <path d="m186 205 4 4 7-9" stroke="#102D39" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="tag">Laundry day, reimagined</span>
+      <h1>Less laundry.<br><em>More life.</em></h1>
+      <p class="copy">Your laundry pickup and delivery, made refreshingly simple.</p>
+    </section>
+
+    <section class="scene two">
+      <div class="visual" aria-hidden="true">
+        <div class="orb"></div><div class="orbit"></div>
+        <span class="spark a"></span><span class="spark b"></span><span class="spark c"></span>
+        <svg class="laundry" viewBox="0 0 280 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M140 31c-54 0-97 43-97 97 0 69 97 159 97 159s97-90 97-159c0-54-43-97-97-97Z" fill="#79F2C0"/>
+          <circle cx="140" cy="126" r="61" fill="#10273A"/>
+          <path d="M99 143h82l-8 67a8 8 0 0 1-8 7h-50a8 8 0 0 1-8-7l-8-67Z" fill="#FF9A79"/>
+          <path d="M105 153h70" stroke="#FFD0AE" stroke-width="7" stroke-linecap="round"/>
+          <path d="M117 137c-9-13 5-27 17-18 5-20 28-21 35-5 13-6 25 7 19 20l-8 12h-54l-9-9Z" fill="#F7FBFF"/>
+          <path d="m123 182 34 1m-28 16 22 1" stroke="#A95846" stroke-width="5" stroke-linecap="round"/>
+          <path d="M69 94h32m110 0h-32M140 63V47" stroke="#DDFCF2" stroke-width="6" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <span class="tag">At your doorstep</span>
+      <h2>We pick up.<br><em>You carry on.</em></h2>
+      <p class="copy">DigiDhobi brings laundry pickup and delivery right to your door.</p>
+    </section>
+
+    <section class="scene three">
+      <div class="visual" aria-hidden="true">
+        <div class="orb"></div><div class="orbit"></div>
+        <span class="spark a"></span><span class="spark b"></span><span class="spark c"></span>
+        <svg class="laundry" viewBox="0 0 280 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M62 105c35-21 121-21 156 0l-10 156H72L62 105Z" fill="#213D51" stroke="#97BDC5" stroke-width="4"/>
+          <path d="m74 133 132 1-9 113H82l-8-114Z" fill="#172C40"/>
+          <path d="M76 104c-9-19 7-36 25-28 4-28 36-32 48-10 18-11 38 3 35 23l-11 25H91l-15-10Z" fill="#83D9FF"/>
+          <path d="M125 86c-4-17 12-29 26-19 8-16 29-13 33 3 18-2 25 18 11 29l-10 11h-48l-12-24Z" fill="#FF9A79"/>
+          <path d="M49 107h182" stroke="#C4E8E4" stroke-width="10" stroke-linecap="round"/>
+          <path d="M105 169c8-11 20-11 28 0s20 11 28 0" stroke="#79F2C0" stroke-width="7" stroke-linecap="round"/>
+          <path d="M105 201c8-11 20-11 28 0s20 11 28 0" stroke="#79F2C0" stroke-width="7" stroke-linecap="round"/>
+          <path d="m184 173 7 7 13-16m-20 47 7 7 13-16" stroke="#F7FBFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <span class="tag">A little more care</span>
+      <h2>Premium care<br><em>for your clothes.</em></h2>
+      <p class="copy">A thoughtful laundry experience, from pickup through delivery.</p>
+    </section>
+
+    <section class="scene four">
+      <div class="visual" aria-hidden="true">
+        <div class="orb"></div><div class="orbit"></div>
+        <span class="spark a"></span><span class="spark b"></span><span class="spark c"></span>
+        <svg class="laundry" viewBox="0 0 280 300" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M43 213h160" stroke="#5B7890" stroke-width="8" stroke-linecap="round"/>
+          <path d="m58 211 11-71h83l12 71H58Z" fill="#203B50" stroke="#8AB6C0" stroke-width="4"/>
+          <path d="M74 151h60l-6 47H67l7-47Z" fill="#79F2C0"/>
+          <path d="m176 211 10-68h57l10 68h-77Z" fill="#FF9A79"/>
+          <path d="M188 155h33l6 44h-45l6-44Z" fill="#FFD4B4"/>
+          <path d="M171 143h69" stroke="#E8F7F1" stroke-width="8" stroke-linecap="round"/>
+          <path d="M65 136c6-10 17-12 26-5 5-16 26-17 32-2 12-6 24 6 19 17H72c-9 0-12-4-7-10Z" fill="#83D9FF"/>
+          <path d="M192 131c2-13 16-18 25-9 8-11 27-7 27 8" stroke="#79F2C0" stroke-width="7" stroke-linecap="round"/>
+          <path d="m161 106 14 14-14 14" stroke="#F7FBFF" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+          <path d="M174 120h-39" stroke="#F7FBFF" stroke-width="6" stroke-linecap="round"/>
+          <path d="m211 91 5 10 11 2-8 8 2 11-10-5-10 5 2-11-8-8 11-2 5-10Z" fill="#79F2C0"/>
+        </svg>
+      </div>
+      <span class="tag">Pickup to delivery</span>
+      <h2>Fresh clothes.<br><em>On your terms.</em></h2>
+      <p class="copy">More time for your day. One less thing on your list.</p>
+    </section>
+
+    <section class="scene five">
+      <div class="visual" aria-hidden="true">
+        <div class="orb"></div><div class="orbit"></div>
+        <span class="spark a"></span><span class="spark b"></span><span class="spark c"></span>
+        <img class="laundry" src="assets/logo.svg" alt="DigiDhobi laundry logo">
+      </div>
+      <span class="tag">DigiDhobi</span>
+      <h2>Make room for<br><em>what matters.</em></h2>
+      <p class="copy">Premium laundry pickup &amp; delivery.</p>
+      <div class="cta">Book your pickup <span aria-hidden="true">↗</span></div>
+    </section>
+
+    <footer class="footer"><span>Premium laundry, made easy</span><span>Pickup · Delivery</span></footer>
+    <div class="progress"></div>
+  </main>
+  <script>
+    const reel = document.querySelector(".reel");
+    const step = document.querySelector(".step");
+    let startTime;
+    const updateScene = () => {
+      if (startTime === undefined) return;
+      const scene = Math.min(5, Math.floor((performance.now() - startTime) / 3000) + 1);
+      step.textContent = `${String(scene).padStart(2, "0")} — 05`;
+    };
+    window.startReel = () => {
+      startTime = performance.now();
+      reel.classList.add("playing");
+      updateScene();
+    };
+    window.setInterval(updateScene, 100);
+    window.reelReady = true;
+    if (!new URLSearchParams(window.location.search).has("paused")) window.startReel();
+  </script>
+</body>
+</html>
